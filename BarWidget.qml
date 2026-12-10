@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import Quickshell.Io
 import qs.Commons
 import qs.Ui
@@ -125,6 +126,10 @@ BarWidget {
         busy: applyProcess.running
         feedback: root.feedback
         onApply: function(kind, value) { root.apply(kind, value) }
+        onOpenApp: {
+          root.close()
+          Quickshell.execDetached(["gtk-launch", "auto-cpufreq-gtk"])
+        }
       }
     }
   }

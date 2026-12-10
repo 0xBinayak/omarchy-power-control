@@ -19,11 +19,6 @@ CPUFREQ = CPU / "cpufreq"
 STATE_DIR = Path("/opt/auto-cpufreq")
 DAEMON_SERVICE = "auto-cpufreq.service"
 CONFLICTING_SERVICES = ("power-profiles-daemon", "tuned", "tuned-ppd", "tlp")
-PROFILE_TO_GOVERNOR = {
-    "power-saver": "powersave",
-    "balanced": "reset",
-    "performance": "performance",
-}
 GOVERNOR_CHOICES = ("reset", "powersave", "performance")
 TURBO_CHOICES = ("auto", "never", "always")
 TOKEN = re.compile(r"[a-zA-Z0-9_-]{1,64}")
@@ -306,6 +301,7 @@ def status():
 
     return {
         "installed": installed,
+        "guiInstalled": Path("/usr/share/applications/auto-cpufreq-gtk.desktop").is_file(),
         "daemonActive": installed and active,
         "conflictingServices": conflicts,
         "canAuthorize": policykit() is not None and runtime_directory() is not None,
@@ -314,8 +310,6 @@ def status():
         "governorOverride": governor_override if installed else None,
         "turboSupported": turbo_supported and boost is not None,
         "turboOverride": turbo_override if installed else None,
-        "profile": {"default": "balanced", "powersave": "power-saver",
-                    "performance": "performance"}.get(governor_override) if installed else None,
         "governor": governor,
         "epp": epp,
         "epb": epb,
@@ -376,8 +370,6 @@ def apply_override(executable, pkexec, control, value, reason):
 
 
 def set_override(control, value, reason):
-    if control == "profile":
-        control, value = "governor", PROFILE_TO_GOVERNOR.get(value)
     choices = {"governor": GOVERNOR_CHOICES, "turbo": TURBO_CHOICES}.get(control, ())
     if value not in choices:
         return "invalidChoice"

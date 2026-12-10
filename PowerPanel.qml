@@ -11,6 +11,7 @@ ColumnLayout {
   required property bool busy
   required property string feedback
   signal apply(string kind, string value)
+  signal openApp()
 
   spacing: Style.space(9)
 
@@ -97,19 +98,25 @@ ColumnLayout {
     }
   }
 
-  Heading {
-    text: panel.strings.t("title")
-    font.pixelSize: Style.font.subtitle
-  }
+  RowLayout {
+    Layout.fillWidth: true
+    spacing: Style.space(8)
 
-  Heading { text: panel.strings.t("profiles") }
-  Choices {
-    kind: "profile"
-    options: [{value: "power-saver", icon: "󰌪"}, {value: "balanced", icon: "󰾅"}, {value: "performance", icon: "󰓅"}]
-    current: panel.dataSnapshot.profile || ""
-    supported: (panel.dataSnapshot.governorChoices || []).map(choice => ({
-      reset: "balanced", powersave: "power-saver", performance: "performance"
-    })[choice])
+    Heading {
+      text: panel.strings.t("title")
+      font.pixelSize: Style.font.subtitle
+      Layout.fillWidth: true
+      wrapMode: Text.Wrap
+    }
+
+    Button {
+      visible: panel.dataSnapshot.guiInstalled === true
+      text: panel.strings.t("openApp")
+      foreground: Commons.Color.popups.text
+      focusable: true
+      bordered: true
+      onClicked: panel.openApp()
+    }
   }
 
   Heading { text: panel.strings.t("governorOverride") }

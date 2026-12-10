@@ -1,8 +1,5 @@
 {
   "title": "Power Control",
-  "profiles": "Power profiles",
-  "power-saver": "Power saver",
-  "balanced": "Balanced",
   "performance": "Performance",
   "governorOverride": "Governor override",
   "reset": "Default",
@@ -49,5 +46,6 @@
   "authorizationReason": "Change CPU power settings in Power Control",
   "conflictingServices": "Another power-management daemon is active.",
   "conflictDetails": "CPU controls are paused while %1 is active.",
-  "runtimeUnavailable": "Could not lock CPU controls for this desktop session."
+  "runtimeUnavailable": "Could not lock CPU controls for this desktop session.",
+  "openApp": "Open auto-cpufreq"
 }

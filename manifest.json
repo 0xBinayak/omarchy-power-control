@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "id": "io.github.0xbinayak.power-control",
   "name": "Power Control",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "0xBinayak",
   "description": "Control auto-cpufreq and monitor live CPU power and performance from the bar.",
   "kinds": ["bar-widget"],
   "entryPoints": { "barWidget": "BarWidget.qml" },
   "barWidget": {
     "displayName": "Power Control",
-    "description": "CPU profiles, overrides, and live statistics",
+    "description": "CPU overrides and live statistics",
     "category": "System",
     "allowMultiple": false,
     "defaultSection": "right"
